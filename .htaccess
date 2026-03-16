@@ -1,0 +1,10 @@
+Options -Indexes
+
+RewriteEngine On
+
+RewriteRule ^\.env$ - [F,L]
+RewriteRule ^(config|controllers|models|router|views)/ - [F,L]
+RewriteRule ^sess_ - [F,L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
